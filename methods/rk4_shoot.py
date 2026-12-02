@@ -39,8 +39,8 @@ def solve_rk4(eta_end=7.0, step=0.01, initial_s=1.15, tol=2e-10):
             "wall_shear": s, "history": history, "step": step}
 
 def integral_properties(eta, fp):
-    delta_star = float(np.trapz(1.0 - fp, eta))
-    theta = float(np.trapz(fp*(1.0 - fp), eta))
+    delta_star = float(np.trapezoid(1.0 - fp, eta))
+    theta = float(np.trapezoid(fp*(1.0 - fp), eta))
     idx = int(np.searchsorted(fp, 0.99))
     if idx == 0 or idx >= len(eta):
         delta99 = float("nan")
