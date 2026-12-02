@@ -1,0 +1,36 @@
+name: Generate assignment outputs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run numerical study
+        run: python run_study.py
+      - name: Generate figures
+        run: python generate_figures.py
+      - name: Build PDF report
+        run: python build_report.py
+      - name: Commit generated outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add figures results.csv REPORT.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate numerical results, figures and PDF report [skip ci]"
+            git push
+          fi
