@@ -1,0 +1,9 @@
+quantity,value
+Direct BVP f''(0),1.2325876567276866
+IVP Newton f''(0),1.23258765681107
+RK4 sensitivity f''(0),1.2325876567280807
+Reference f''(0),1.23258766
+delta_99,2.379425149901111
+displacement_thickness,0.6479107461567813
+momentum_thickness,0.2923333198772168
+shape_factor,2.2163424491909134
