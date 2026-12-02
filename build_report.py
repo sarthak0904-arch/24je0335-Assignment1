@@ -27,6 +27,7 @@ styles = getSampleStyleSheet()
 styles.add(ParagraphStyle(name="Cover", parent=styles["Title"], alignment=TA_CENTER,
                           fontSize=20, leading=26, spaceAfter=18))
 styles.add(ParagraphStyle(name="BodySmall", parent=styles["BodyText"], fontSize=9.5, leading=14))
+styles.add(ParagraphStyle(name="Caption", parent=styles["BodyText"], fontSize=8, leading=10, alignment=TA_CENTER, textColor=colors.grey))
 styles.add(ParagraphStyle(name="SectionBlue", parent=styles["Heading1"],
                           textColor=colors.HexColor("#17365D"), spaceBefore=8))
 
